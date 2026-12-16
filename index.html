@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#DCE5D3">
+<title>Atom Egg Shop - Paparan Pelanggan</title>
+<style>
+:root{--sage:#DCE5D3;--sage2:#C5D3BB;--deep:#2F4A3A;--mute:#4F6B58;--line:#E7EDE2}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:#1F3A2B;background:#fff;overflow:hidden;user-select:none;-webkit-user-select:none}
+.app{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);height:100vh;height:100dvh}
+.left{background:var(--sage);padding:3vmin;display:flex;flex-direction:column;gap:3vmin;min-height:0}
+.brand{display:flex;gap:3vmin;height:20vmin;flex:none}
+.logo{flex:1;min-width:0;background:var(--sage2);border-radius:2.4vmin;display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:700;font-size:3vmin;color:var(--deep);text-align:center}
+.logo img{max-width:100%;max-height:100%;object-fit:contain}
+.qr{height:100%;aspect-ratio:1/1;background:#fff;border-radius:2.4vmin;padding:1vmin;display:flex}
+.qr img{width:100%;height:100%;object-fit:contain}
+.promo{flex:1;min-height:0;container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stage{position:relative;width:min(100cqw,calc(100cqh - 5vmin));aspect-ratio:1/1;border-radius:3vmin;overflow:hidden;background:var(--sage2)}
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+.slide.on{opacity:1}
+.fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:4vmin;color:var(--deep)}
+.dots{display:flex;gap:1.4vmin;height:1.6vmin;margin-top:2.4vmin}
+.dot{width:1.6vmin;height:1.6vmin;border-radius:50%;background:#8FA68A}
+.dot.on{background:var(--deep)}
+.right{padding:4vmin 4.5vmin;display:flex;flex-direction:column;min-height:0}
+.hd{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:2vmin;border-bottom:.25vmin solid var(--sage)}
+.hd h1{margin:0;font-size:4vmin}
+.hd span{font-size:2.3vmin;color:var(--mute)}
+.lines{flex:1;overflow-y:auto;min-height:0;position:relative}
+.line{display:grid;grid-template-columns:1fr auto auto;gap:2vmin;align-items:center;padding:1.8vmin 0;border-bottom:1px solid var(--line);font-size:3vmin}
+.line b{font-weight:500}
+.q{min-width:8vmin;text-align:center;color:var(--mute)}
+.p{min-width:15vmin;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.welcome{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:5vmin;font-weight:700;color:var(--deep)}
+.sum{display:flex;justify-content:space-between;padding:.8vmin 0;font-size:2.8vmin;color:var(--mute);font-variant-numeric:tabular-nums}
+.total{margin-top:1.5vmin;display:flex;justify-content:space-between;align-items:center;padding:2.4vmin 3.4vmin;background:var(--deep);color:#fff;border-radius:2.4vmin}
+.total span{font-size:3.4vmin;font-weight:600;letter-spacing:.3vmin}
+.total strong{font-size:7vmin;font-variant-numeric:tabular-nums}
+.hide{display:none!important}
+#st{position:fixed;right:6px;bottom:6px;width:10px;height:10px;border-radius:50%;background:#c0392b}
+#st.ok{background:#2e8b57}
+</style>
+</head>
+<body>
+<div class="app">
+ <section class="left">
+  <div class="brand"><div class="logo" id="logo"></div><div class="qr" id="qrbox"><img id="qr" alt="QR code"></div></div>
+  <div class="promo"><div class="stage" id="stage"></div><div class="dots" id="dots" aria-hidden="true"></div></div>
+ </section>
+ <section class="right">
+  <div class="hd"><h1>Pesanan Anda</h1><span>Harga (RM)</span></div>
+  <div class="lines" id="lines"></div>
+  <div id="sumbox">
+   <div class="sum hide" id="r1"><span>Subtotal</span><span id="sub"></span></div>
+   <div class="sum hide" id="r2"><span>Diskaun</span><span id="dis"></span></div>
+   <div class="total"><span>JUMLAH</span><strong id="tot">RM 0.00</strong></div>
+  </div>
+ </section>
+</div>
+<div id="st" class="hide"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
