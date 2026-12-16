@@ -13,7 +13,12 @@
   li.onload = function () { lg.textContent = ''; lg.appendChild(li); };
   li.onerror = function () { lg.textContent = C.shopName; };
   li.alt = C.shopName; li.src = C.logo || ''; lg.textContent = C.shopName;
-  var qr = $('qr'); qr.onerror = function () { $('qrbox').classList.add('hide'); }; qr.src = C.qr || '';
+  var qr = $('qr');
+  qr.onerror = function () {
+    var b = $('qrbox'); b.textContent = 'QR code';
+    b.style.cssText = 'align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:2.4vmin;color:#2F4A3A;background:#C5D3BB';
+  };
+  qr.src = C.qr || '';
 
   /* ---- tiket ---- */
   function render(cart) {
@@ -111,7 +116,7 @@
     getList().then(function (l) {
       var s = l.map(function (x) { return x.sig; }).join('|');
       if (s !== sig) { sig = s; build(l); }
-    }).catch(function () { /* luar talian: kekalkan slide semasa */ });
+    }).catch(function () { if (sig === null) { sig = ''; build([]); } /* luar talian: kekalkan slide semasa */ });
   }
   refresh(); setInterval(refresh, (C.refreshMinutes || 5) * 60000);
 
