@@ -124,3 +124,4 @@ class InspectorService : AccessibilityService() {
 
     private fun clean(s: CharSequence): String = s.toString().replace("\n", " / ").replace("\"", "'")
 }
+Displaying InspectorService.kt.
