@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_desc">Peringkat 1 (ujian): merakam struktur teks skrin aplikasi POS untuk dianalisis. Tidak menghantar data ke mana-mana.</string>
+</resources>
