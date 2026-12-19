@@ -108,3 +108,4 @@ class MainActivity : Activity() {
         startActivity(Intent.createChooser(i, "Kongsi rakaman"))
     }
 }
+Displaying InspectorService.kt.
